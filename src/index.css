@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --bg-page: #0F1413;
+  --bg-section: #131918;
+  --bg-surface: rgba(25, 33, 32, 0.78);
+  --bg-surface-strong: rgba(25, 33, 32, 0.94);
+  --bg-pill: rgba(25, 33, 32, 0.65);
+  --border-subtle: rgba(163, 184, 178, 0.14);
+  --border-strong: rgba(74, 124, 111, 0.45);
+  --card-highlight: rgba(163, 184, 178, 0.16);
+  --card-shadow: 0 22px 44px -16px rgba(5, 8, 8, 0.78), 0 4px 16px -6px rgba(0, 0, 0, 0.5);
+  --text-primary: #EDF1F0;
+  --text-secondary: #98A6A2;
+  --text-muted: #7C8B87;
+  --accent: #4A7C6F;
+  --accent-hover: #5E9E8E;
+  --accent-soft: rgba(74, 124, 111, 0.14);
+  --accent-border: rgba(74, 124, 111, 0.36);
+  --espresso: #9C7A5B;
+  --espresso-light: #B58E6B;
+  --espresso-soft: rgba(156, 122, 91, 0.14);
+  --espresso-border: rgba(156, 122, 91, 0.36);
+  --grid-line: rgba(163, 184, 178, 0.035);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.bg-gorge-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.theme-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.theme-surface-strong {
+  background-color: var(--bg-surface-strong);
+  border-color: var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.theme-section-alt {
+  background-color: rgba(19, 25, 24, 0.55);
+}
+
+.theme-pill {
+  background-color: var(--bg-pill);
+  border-color: var(--border-subtle);
+}
+
+.theme-text-primary {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-accent-text {
+  color: var(--accent-hover);
+}
+
+.theme-espresso-text {
+  color: var(--espresso-light);
+}
+
+.theme-btn-primary {
+  background-color: var(--accent);
+  color: #EDF1F0;
+}
+
+.theme-btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F1413;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(74, 124, 111, 0.5);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5E9E8E;
+}
+
+/* Alpine Gorge Pure CSS Atmospheric Animations (20s-30s ease-in-out) */
+.bg-overcast-sky {
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(237, 241, 240, 0.06) 0%, rgba(15, 20, 19, 0) 70%),
+    radial-gradient(ellipse 60% 35% at 50% 88%, rgba(74, 124, 111, 0.07) 0%, rgba(15, 20, 19, 0) 75%);
+}
+
+@keyframes mistDriftSlow {
+  0%, 100% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+@keyframes mistDriftReverse {
+  0%, 100% {
+    transform: translate3d(3%, 0, 0) scale(1.03);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-4%, 1.5%, 0) scale(0.98);
+    opacity: 0.62;
+  }
+}
+
+@keyframes riverShimmer {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleX(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scaleX(1.05);
+  }
+}
+
+.animate-mist-slow {
+  animation: mistDriftSlow 25s infinite ease-in-out;
+}
+
+.animate-mist-reverse {
+  animation: mistDriftReverse 25s infinite ease-in-out;
+}
+
+.animate-river-shimmer {
+  animation: riverShimmer 22s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mist-slow,
+  .animate-mist-reverse,
+  .animate-river-shimmer {
+    animation: none;
+  }
+}

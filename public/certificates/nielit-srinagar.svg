@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" rx="24" fill="#0d0f17"/>
+  <rect x="24" y="24" width="752" height="512" rx="16" stroke="#34d399" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="36" y="36" width="728" height="488" rx="12" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="400" cy="115" r="32" fill="#34d399" fill-opacity="0.15" stroke="#34d399" stroke-width="2"/>
+  <path d="M400 100l12 6v10c0 8-5 14-12 17-7-3-12-9-12-17v-10l12-6z" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+  <text x="400" y="182" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="14" letter-spacing="4">CERTIFICATE OF INTERNSHIP</text>
+  <text x="400" y="232" text-anchor="middle" fill="#fafafa" font-family="sans-serif" font-size="32" font-weight="700">Mubashir Ahmad</text>
+  <text x="400" y="274" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="20" font-weight="600">Network Security Intern — NIELIT Srinagar</text>
+  <text x="400" y="314" text-anchor="middle" fill="#a1a1aa" font-family="sans-serif" font-size="15">3 Months training in network protocols, traffic analysis &amp; security fundamentals</text>
+  <line x1="220" y1="380" x2="580" y2="380" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="270" y="425" text-anchor="middle" fill="#71717a" font-family="monospace" font-size="12">DURATION: 3 MONTHS</text>
+  <text x="530" y="425" text-anchor="middle" fill="#71717a" font-family="monospace" font-size="12">NIELIT SRINAGAR</text>
+  <text x="400" y="485" text-anchor="middle" fill="#52525b" font-family="monospace" font-size="11">Replace with public/certificates/nielit-srinagar.png when ready</text>
+</svg>
