@@ -60,7 +60,7 @@ export const PORTFOLIO_DATA = {
     bioSummary:
       'Full-stack web developer who has completed a 3-year Bachelor of Computer Applications (BCA) and is currently pursuing BCA Honours. Focused on modern web technologies with hands-on production experience in the MERN stack, SQL/NoSQL cloud architectures, and cloud deployment pipelines, while actively mastering Java as a core programming language for strong object-oriented and algorithmic foundations.',
     email: 'ma2625645@gmail.com',
-    resumeUrl: '#',
+    resumeUrl: '/resume.html',
     avatarImage: '/profile/mubashir.jpg',
   },
   socials: [
@@ -273,7 +273,7 @@ export const PORTFOLIO_DATA = {
       duration: '3 Months',
       description:
         'Built and styled responsive web interfaces, integrated frontend components with RESTful backend workflows, and collaborated on modern web development practices.',
-      certificateImage: '/certificates/uptoskills.svg',
+      certificateImage: '/certificates/uptoskills-web-development.jpg',
     },
     {
       id: 'nielit-srinagar',
@@ -283,7 +283,7 @@ export const PORTFOLIO_DATA = {
       duration: '3 Months',
       description:
         'Gained hands-on exposure to network protocols, vulnerability assessment fundamentals, traffic analysis, and security best practices that inform secure backend API and authentication design.',
-      certificateImage: '/certificates/nielit-srinagar.svg',
+      certificateImage: '/certificates/nielit-srinagar-network-security.jpg',
     },
     {
       id: 'emly-labs',
@@ -293,7 +293,7 @@ export const PORTFOLIO_DATA = {
       duration: '1 Month',
       description:
         'Worked with Python programming fundamentals, data handling, and introductory artificial intelligence and machine learning workflows.',
-      certificateImage: '/certificates/emly-labs.svg',
+      certificateImage: '/certificates/emly-labs-ai-python.jpg',
     },
     {
       id: 'ccca-icms',

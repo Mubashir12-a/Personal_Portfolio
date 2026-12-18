@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Cpu,
   Image as ImageIcon,
+  Info,
   Maximize2,
 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../../data/portfolio';
@@ -59,7 +60,11 @@ const ARCHITECTURE_FLOWS: Record<
   ],
 };
 
-export function ProjectsSection() {
+interface ProjectsSectionProps {
+  onOpenProjectInfo: (projectId: string) => void;
+}
+
+export function ProjectsSection({ onOpenProjectInfo }: ProjectsSectionProps) {
   const { theme } = useTheme();
   const [visualMode, setVisualMode] = useState<
     Record<string, 'preview' | 'flow'>
@@ -310,14 +315,17 @@ export function ProjectsSection() {
                     <span>Source Code (GitHub)</span>
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={openDynamicPreview}
+                  <a
+                    href={`/projects/${project.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenProjectInfo(project.id);
+                    }}
                     className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] px-4 py-2.5 text-xs font-mono theme-text-secondary hover:theme-text-primary hover:border-[var(--accent-border)] transition-colors cursor-pointer"
                   >
-                    <ImageIcon className="h-3.5 w-3.5 theme-accent-text" />
-                    <span>Preview Image</span>
-                  </button>
+                    <Info className="h-3.5 w-3.5 theme-accent-text" />
+                    <span>Project Info</span>
+                  </a>
                 </div>
               </ParallaxLayer>
             </article>

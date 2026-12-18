@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mubashir Ahmad — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-page: #0F1413;
+        --bg-section: #131918;
+        --bg-card: #192120;
+        --border: rgba(163, 184, 178, 0.16);
+        --pine: #4A7C6F;
+        --pine-light: #5E9E8E;
+        --espresso: #9C7A5B;
+        --espresso-light: #B58E6B;
+        --text: #EDF1F0;
+        --muted: #98A6A2;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: #090d0c;
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 12px;
+        min-height: 100vh;
+      }
+
+      .toolbar {
+        width: 210mm;
+        max-width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .btn-print {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text);
+        background: var(--pine);
+        border: 1px solid rgba(94, 158, 142, 0.5);
+        padding: 9px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .btn-print:hover {
+        background: var(--pine-light);
+      }
+
+      .sheet {
+        position: relative;
+        width: 210mm;
+        min-height: 297mm;
+        max-height: 297mm;
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        padding: 24px 28px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      }
+
+      /* Matching Alpine Gorge SVG Graphics */
+      .gorge-graphic {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        height: 100%;
+      }
+
+      /* Header */
+      .header {
+        background: rgba(25, 33, 32, 0.88);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .name {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        line-height: 1.1;
+      }
+
+      .role {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--pine-light);
+        margin-top: 3px;
+      }
+
+      .badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: var(--espresso-light);
+        background: rgba(156, 122, 91, 0.14);
+        border: 1px solid rgba(156, 122, 91, 0.36);
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+        padding-top: 8px;
+      }
+
+      .meta-row a {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .meta-row span.sep {
+        color: var(--pine);
+      }
+
+      /* Summary */
+      .summary {
+        background: rgba(19, 25, 24, 0.85);
+        border-left: 3px solid var(--pine);
+        border-radius: 0 10px 10px 0;
+        padding: 10px 14px;
+        font-size: 11px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .summary strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* Two-Column Grid */
+      .grid {
+        display: grid;
+        grid-template-columns: 1.48fr 1fr;
+        gap: 14px;
+        flex: 1;
+      }
+
+      .col {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .card {
+        background: rgba(25, 33, 32, 0.84);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+
+      .section-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--pine-light);
+        margin-bottom: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .section-title::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+        margin-left: 10px;
+      }
+
+      /* Projects */
+      .project {
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .project:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border-bottom: none;
+      }
+
+      .project-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .project-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .project-link {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9.5px;
+        color: var(--espresso-light);
+        text-decoration: none;
+      }
+
+      .project-sub {
+        font-size: 10.5px;
+        color: var(--pine-light);
+        margin-top: 2px;
+        font-weight: 500;
+      }
+
+      .bullets {
+        margin-top: 5px;
+        padding-left: 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .bullets li {
+        font-size: 10.3px;
+        line-height: 1.42;
+        color: var(--muted);
+      }
+
+      .bullets li strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 6px;
+      }
+
+      .tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9px;
+        color: var(--text);
+        background: rgba(74, 124, 111, 0.16);
+        border: 1px solid rgba(74, 124, 111, 0.35);
+        padding: 2px 6px;
+        border-radius: 5px;
+      }
+
+      /* Experience */
+      .exp-item {
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .exp-item:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border-bottom: none;
+      }
+
+      .exp-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .exp-role {
+        font-size: 11.2px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .exp-dur {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9.5px;
+        color: var(--espresso-light);
+        white-space: nowrap;
+      }
+
+      .exp-desc {
+        font-size: 10px;
+        line-height: 1.4;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* Skills */
+      .skill-group {
+        margin-bottom: 8px;
+      }
+
+      .skill-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .skill-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9.5px;
+        color: var(--espresso-light);
+        margin-bottom: 3px;
+      }
+
+      .skill-list {
+        font-size: 10.3px;
+        line-height: 1.42;
+        color: var(--muted);
+      }
+
+      /* Education */
+      .edu-item {
+        margin-bottom: 8px;
+        padding-left: 10px;
+        border-left: 2px solid rgba(74, 124, 111, 0.45);
+      }
+
+      .edu-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .edu-period {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9.5px;
+        color: var(--pine-light);
+      }
+
+      .edu-deg {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text);
+        margin-top: 1px;
+      }
+
+      .edu-inst {
+        font-size: 9.8px;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+
+      @media print {
+        body {
+          background: var(--bg-page);
+          padding: 0;
+        }
+        .toolbar {
+          display: none;
+        }
+        .sheet {
+          border: none;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button type="button" class="btn-print" onclick="window.print()">
+        Print / Save as PDF
+      </button>
+    </div>
+
+    <main class="sheet">
+      <!-- Pure SVG Alpine Gorge & Pine Graphics (No Profile Image) -->
+      <svg
+        class="gorge-graphic"
+        viewBox="0 0 794 1123"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="topMist" cx="50%" cy="6%" r="55%">
+            <stop offset="0%" stop-color="#EDF1F0" stop-opacity="0.07" />
+            <stop offset="100%" stop-color="#0F1413" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="riverGlow" cx="50%" cy="94%" r="50%">
+            <stop offset="0%" stop-color="#4A7C6F" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#0F1413" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="794" height="1123" fill="url(#topMist)" />
+        <rect width="794" height="1123" fill="url(#riverGlow)" />
+        <!-- Subtle Distant Mountain Peaks -->
+        <path
+          d="M0,260 L110,200 L220,235 L350,175 L480,220 L620,165 L794,230 L794,320 L0,320 Z"
+          fill="#98A6A2"
+          fill-opacity="0.05"
+        />
+        <!-- Left & Right Gorge Pine Ridge Silhouettes -->
+        <path
+          d="M0,840 L45,875 L60,852 L82,895 L130,935 L146,912 L170,965 L230,1035 L275,1123 L0,1123 Z"
+          fill="#4A7C6F"
+          fill-opacity="0.11"
+        />
+        <path
+          d="M794,850 L745,888 L730,864 L708,906 L658,948 L642,924 L618,978 L558,1045 L515,1123 L794,1123 Z"
+          fill="#4A7C6F"
+          fill-opacity="0.11"
+        />
+      </svg>
+
+      <div class="content">
+        <!-- Header -->
+        <header class="header">
+          <div class="header-top">
+            <div>
+              <h1 class="name">Mubashir Ahmad</h1>
+              <p class="role">
+                Full-Stack Web Developer | MERN Stack Specialist | BCA Honours Scholar
+              </p>
+            </div>
+            <span class="badge">Srinagar, J&amp;K, India</span>
+          </div>
+          <div class="meta-row">
+            <a href="mailto:ma2625645@gmail.com">ma2625645@gmail.com</a>
+            <span class="sep">•</span>
+            <a href="https://github.com/Mubashir12-a" target="_blank" rel="noreferrer">
+              github.com/Mubashir12-a
+            </a>
+            <span class="sep">•</span>
+            <a
+              href="https://www.linkedin.com/in/mubashir-ahmad-867b712a5"
+              target="_blank"
+              rel="noreferrer"
+            >
+              linkedin.com/in/mubashir-ahmad-867b712a5
+            </a>
+            <span class="sep">•</span>
+            <a href="https://leetcode.com/u/MubashirAhmad/" target="_blank" rel="noreferrer">
+              leetcode.com/u/MubashirAhmad
+            </a>
+          </div>
+        </header>
+
+        <!-- Summary -->
+        <section class="summary">
+          Full-stack web developer who completed a 3-year <strong>BCA</strong> and is
+          currently pursuing <strong>BCA Honours</strong>. Focused on production
+          <strong>MERN stack</strong> applications, SQL/NoSQL cloud architectures, and
+          decoupled edge deployment pipelines, while actively mastering
+          <strong>Core Java</strong> for strong OOP and algorithmic foundations.
+        </section>
+
+        <!-- Main Two-Column Body -->
+        <div class="grid">
+          <!-- Left Column: Projects & Experience -->
+          <div class="col">
+            <section class="card">
+              <h2 class="section-title">Flagship Projects</h2>
+
+              <div class="project">
+                <div class="project-head">
+                  <span class="project-title">Full-Stack Portfolio Builder Platform</span>
+                  <a
+                    class="project-link"
+                    href="https://portfolio-builder.online/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    portfolio-builder.online
+                  </a>
+                </div>
+                <p class="project-sub">
+                  Multi-user SaaS portfolio creation &amp; publishing platform (Capstone)
+                </p>
+                <ul class="bullets">
+                  <li>
+                    <strong>Auth &amp; RBAC:</strong> JWT authentication paired with
+                    Resend email OTP verification and distinct User/Admin permission layers.
+                  </li>
+                  <li>
+                    <strong>Cloud Pipeline:</strong> Cloudinary media CDN, React on
+                    Cloudflare, Node/Express on Render, and MongoDB Atlas persistence.
+                  </li>
+                </ul>
+                <div class="tags">
+                  <span class="tag">MongoDB Atlas</span>
+                  <span class="tag">Express.js</span>
+                  <span class="tag">React.js</span>
+                  <span class="tag">Node.js</span>
+                  <span class="tag">JWT</span>
+                  <span class="tag">Resend</span>
+                  <span class="tag">Cloudinary</span>
+                </div>
+              </div>
+
+              <div class="project">
+                <div class="project-head">
+                  <span class="project-title">MKD — Mobility Keeper Digital</span>
+                  <a
+                    class="project-link"
+                    href="https://vehiclemanagement.my-p.workers.dev/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    vehiclemanagement.my-p.workers.dev
+                  </a>
+                </div>
+                <p class="project-sub">
+                  Smart multi-vehicle management, expense analytics &amp; maintenance tracker
+                </p>
+                <ul class="bullets">
+                  <li>
+                    <strong>Multi-Vehicle Profiles:</strong> Unified Supabase Auth accounts
+                    with isolated per-vehicle records enforced via Row-Level Security (RLS).
+                  </li>
+                  <li>
+                    <strong>Analytics &amp; Compliance:</strong> Real-time mileage charts,
+                    total ownership spend, service reminders, and insurance/PUC expiry logs.
+                  </li>
+                </ul>
+                <div class="tags">
+                  <span class="tag">React (Vite)</span>
+                  <span class="tag">Tailwind CSS</span>
+                  <span class="tag">Node.js</span>
+                  <span class="tag">Supabase</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">RLS</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <h2 class="section-title">Internships &amp; Certifications</h2>
+
+              <div class="exp-item">
+                <div class="exp-head">
+                  <span class="exp-role">Web Development Intern — Uptoskills</span>
+                  <span class="exp-dur">3 Months</span>
+                </div>
+                <p class="exp-desc">
+                  Built responsive web interfaces and integrated frontend components with
+                  RESTful backend workflows.
+                </p>
+              </div>
+
+              <div class="exp-item">
+                <div class="exp-head">
+                  <span class="exp-role">Network Security Intern — NIELIT Srinagar</span>
+                  <span class="exp-dur">3 Months</span>
+                </div>
+                <p class="exp-desc">
+                  Hands-on exposure to network protocols, vulnerability assessment, and
+                  traffic analysis informing secure API design.
+                </p>
+              </div>
+
+              <div class="exp-item">
+                <div class="exp-head">
+                  <span class="exp-role">Python with AI/ML Intern — Emly Labs</span>
+                  <span class="exp-dur">1 Month</span>
+                </div>
+                <p class="exp-desc">
+                  Worked with Python fundamentals, data handling, and introductory AI/ML
+                  workflows.
+                </p>
+              </div>
+
+              <div class="exp-item">
+                <div class="exp-head">
+                  <span class="exp-role">CCCA Certification — ICMS (Fastrack NIELIT)</span>
+                  <span class="exp-dur">1 Year</span>
+                </div>
+                <p class="exp-desc">
+                  Intensive foundational program in computing systems, database concepts,
+                  and programming logic.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Skills & Education -->
+          <div class="col">
+            <section class="card">
+              <h2 class="section-title">Technical Skills</h2>
+
+              <div class="skill-group">
+                <div class="skill-label">Frontend Development</div>
+                <p class="skill-list">
+                  HTML5, CSS3, JavaScript (ES6+), TypeScript, React.js, Tailwind CSS
+                </p>
+              </div>
+
+              <div class="skill-group">
+                <div class="skill-label">Backend &amp; APIs</div>
+                <p class="skill-list">
+                  Node.js, Express.js, RESTful APIs, JWT Authentication, RBAC
+                </p>
+              </div>
+
+              <div class="skill-group">
+                <div class="skill-label">Databases &amp; BaaS</div>
+                <p class="skill-list">
+                  MongoDB, MongoDB Atlas, PostgreSQL, MySQL, Supabase (Auth, DB, Storage)
+                </p>
+              </div>
+
+              <div class="skill-group">
+                <div class="skill-label">Core Languages</div>
+                <p class="skill-list">
+                  Java (Active Focus), JavaScript, TypeScript, SQL, Python (AI/ML Basics)
+                </p>
+              </div>
+
+              <div class="skill-group">
+                <div class="skill-label">Cloud &amp; Developer Tools</div>
+                <p class="skill-list">
+                  AWS, Cloudflare, Vercel, Render, Netlify, Cloudinary, Resend, Git,
+                  GitHub, VS Code
+                </p>
+              </div>
+            </section>
+
+            <section class="card">
+              <h2 class="section-title">Education</h2>
+
+              <div class="edu-item">
+                <div class="edu-period">2026 – 2027 (Expected)</div>
+                <div class="edu-deg">BCA Honours</div>
+                <div class="edu-inst">
+                  Islamia College of Science and Commerce, Srinagar (Univ. of Kashmir)
+                </div>
+              </div>
+
+              <div class="edu-item">
+                <div class="edu-period">2023 – 2026</div>
+                <div class="edu-deg">Bachelor of Computer Applications (BCA)</div>
+                <div class="edu-inst">
+                  Islamia College of Science and Commerce, Srinagar (Univ. of Kashmir)
+                </div>
+              </div>
+
+              <div class="edu-item">
+                <div class="edu-period">2021 – 2023</div>
+                <div class="edu-deg">Higher Secondary Education (Class 12th)</div>
+              </div>
+
+              <div class="edu-item">
+                <div class="edu-period">2021</div>
+                <div class="edu-deg">Secondary School Education (Class 10th)</div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

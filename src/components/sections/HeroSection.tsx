@@ -98,7 +98,9 @@ export function HeroSection() {
 
               <a
                 href={PORTFOLIO_DATA.profile.resumeUrl}
-                title="Resume PDF placeholder link"
+                target="_blank"
+                rel="noreferrer"
+                title="Open single-page resume"
                 className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[#192120]/80 px-4 py-3 text-sm font-medium theme-text-primary hover:border-[var(--accent-border)] transition-colors"
               >
                 <Download className="h-4 w-4 theme-accent-text" />
