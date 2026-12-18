@@ -64,10 +64,22 @@ export const PORTFOLIO_DATA = {
     avatarImage: '/profile/mubashir.jpg',
   },
   socials: [
-    { id: 'github', label: 'GitHub', href: '#', isDemo: true },
-    { id: 'linkedin', label: 'LinkedIn', href: '#', isDemo: true },
-    { id: 'leetcode', label: 'LeetCode', href: '#', isDemo: true },
-    { id: 'instagram', label: 'Instagram', href: '#', isDemo: true },
+    { id: 'github', label: 'GitHub', href: 'https://github.com/Mubashir12-a' },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/mubashir-ahmad-867b712a5',
+    },
+    {
+      id: 'leetcode',
+      label: 'LeetCode',
+      href: 'https://leetcode.com/u/MubashirAhmad/',
+    },
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      href: 'https://www.instagram.com/0__.mubashir.__0/',
+    },
   ] satisfies SocialItem[],
   about: {
     heading: 'Engineering full-stack systems with strong CS fundamentals.',
@@ -211,8 +223,8 @@ export const PORTFOLIO_DATA = {
       ],
       accentColor: '#5E9E8E',
       previewImage: '/projects/portfolio-builder.jpg',
-      liveDemoUrl: '#',
-      sourceCodeUrl: '#',
+      liveDemoUrl: 'https://portfolio-builder.online/',
+      sourceCodeUrl: 'https://github.com/Mubashir12-a/Portfolio_Builder',
     },
     {
       id: 'mkd-mobility-keeper',
@@ -248,8 +260,8 @@ export const PORTFOLIO_DATA = {
       ],
       accentColor: '#B58E6B',
       previewImage: '/projects/mkd-mobility.jpg',
-      liveDemoUrl: '#',
-      sourceCodeUrl: '#',
+      liveDemoUrl: 'https://vehiclemanagement.my-p.workers.dev/',
+      sourceCodeUrl: 'https://github.com/Mubashir12-a/VehicleManagement',
     },
   ] satisfies FlagshipProject[],
   experience: [

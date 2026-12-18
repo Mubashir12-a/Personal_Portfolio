@@ -290,7 +290,9 @@ export function ProjectsSection() {
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a
                     href={project.liveDemoUrl}
-                    title="Live Demo URL placeholder — ready to connect"
+                    target="_blank"
+                    rel="noreferrer"
+                    title={`Open ${project.title} Live Demo`}
                     className="inline-flex items-center gap-2 rounded-lg theme-btn-primary px-4 py-2.5 text-xs font-semibold transition-colors"
                   >
                     Live Demo
@@ -299,7 +301,9 @@ export function ProjectsSection() {
 
                   <a
                     href={project.sourceCodeUrl}
-                    title="GitHub Repository URL placeholder — ready to connect"
+                    target="_blank"
+                    rel="noreferrer"
+                    title={`View ${project.title} on GitHub`}
                     className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[#192120] px-4 py-2.5 text-xs font-medium theme-text-primary hover:border-[var(--accent-border)] transition-colors"
                   >
                     <SocialIcon id="github" className="h-3.5 w-3.5" />

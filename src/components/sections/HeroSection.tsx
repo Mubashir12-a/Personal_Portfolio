@@ -172,7 +172,9 @@ export function HeroSection() {
               <a
                 key={social.id}
                 href={social.href}
-                title={`${social.label} (Demo Link)`}
+                target="_blank"
+                rel="noreferrer"
+                title={social.label}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[#131918] px-3 py-1.5 text-xs font-mono theme-text-secondary hover:theme-text-primary hover:border-[var(--accent-border)] transition-colors"
               >
                 <SocialIcon id={social.id} className="h-3.5 w-3.5 theme-accent-text" />

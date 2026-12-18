@@ -152,7 +152,9 @@ export function ContactSection() {
                   <a
                     key={social.id}
                     href={social.href}
-                    title={`${social.label} (Demo Link)`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={social.label}
                     aria-label={social.label}
                     className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[#192120] px-3.5 py-2 text-xs font-mono theme-text-secondary hover:theme-text-primary hover:border-[var(--accent-border)] transition-colors"
                   >
