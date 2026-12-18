@@ -64,17 +64,13 @@ export function HeroSection() {
             className="lg:col-span-7"
           >
             <div
-              className="inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-mono mb-6"
+              className="inline-flex items-center rounded-full border px-3.5 py-1.5 text-xs font-mono mb-6"
               style={{
                 backgroundColor: 'var(--espresso-soft)',
                 borderColor: 'var(--espresso-border)',
                 color: 'var(--espresso-light)',
               }}
             >
-              <span
-                className="h-2 w-2 rounded-full animate-pulse"
-                style={{ backgroundColor: 'var(--espresso-light)' }}
-              />
               <span>{PORTFOLIO_DATA.profile.liveBadge}</span>
             </div>
 

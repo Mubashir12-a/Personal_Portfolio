@@ -84,10 +84,6 @@ export function Navbar() {
               className="relative h-9 px-2.5 rounded-xl border border-[rgba(163,184,178,0.18)] bg-[#192120]/90 flex items-center justify-center font-display text-sm font-bold tracking-wider text-[#EDF1F0] group-hover:border-[#5E9E8E]/60 transition-colors"
             >
               <span>{PORTFOLIO_DATA.profile.monogram}</span>
-              <span
-                className="ml-0.5 h-1.5 w-1.5 rounded-full self-end mb-2"
-                style={{ backgroundColor: '#9C7A5B' }}
-              />
             </motion.span>
             <span className="hidden sm:inline font-display text-sm font-semibold text-[#EDF1F0] tracking-tight group-hover:text-[#5E9E8E] transition-colors">
               {PORTFOLIO_DATA.profile.name}
@@ -139,8 +135,7 @@ export function Navbar() {
 
           {/* Right Location Chip + Animated Hamburger */}
           <div className="flex items-center gap-2.5">
-            <span className="hidden lg:inline-flex items-center gap-2 rounded-full border border-[rgba(163,184,178,0.14)] bg-[#131918]/80 px-3 py-1 text-[11px] font-mono text-[#98A6A2]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#9C7A5B]" />
+            <span className="hidden lg:inline-flex items-center rounded-full border border-[rgba(163,184,178,0.14)] bg-[#131918]/80 px-3 py-1 text-[11px] font-mono text-[#98A6A2]">
               <span>{PORTFOLIO_DATA.profile.locationShort}</span>
             </span>
 
